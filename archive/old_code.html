@@ -1,0 +1,77 @@
+    <section class="hero-section">
+    <div class="hero-text-wrapper">
+        <p class="hero-text">
+        <strong>Hello! My name is Rithvik. I like working on cool projects!</strong>
+        </p>
+    </div>
+
+    <!-- Curvy arrow -->
+    <svg class="hero-arrow" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10,180 C80,0 220,200 290,100" stroke="white" stroke-width="3" fill="transparent" marker-end="url(#arrowhead)" />
+        <defs>
+        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="white"/>
+        </marker>
+        </defs>
+    </svg>
+
+    <!-- Headshot -->
+    <div class="hero-image">
+        <img src="assets/headshot.png" alt="Rithvik" />
+    </div>
+    </section>
+
+
+    .hero-section {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  background-color: #681a2c;
+  display: flex;
+  justify-content: center; /* center horizontally */
+  align-items: flex-end;   /* align to bottom */
+  overflow: hidden;
+}
+
+.hero-text-wrapper {
+  position: absolute;
+  top: 40%;             /* vertical center */
+  left: 25%;            /* place left of arrow/headshot */
+  transform: translate(-45%,-30%);
+  max-width: 350px;
+  z-index: 3;           /* above background */
+}
+
+.hero-text {
+  font-family: "Union Gothic", sans-serif;
+  font-weight: 700;
+  font-size: 2rem;
+  font-weight: bold;
+  color: white;
+  line-height: 1.5;
+}
+
+.hero-arrow {
+  position: absolute;
+  top: 55%;                
+  left: 50%;               
+  transform: translate(-50%, -50%);
+  width: 150px;           /* increase width */
+  height: 100px;          /* increase height */
+  z-index: 3;             
+  overflow: visible;      /* allow full arrow to show */
+}
+
+.hero-image {
+  max-width: 1000px;       /* adjust size as needed */
+  height: auto;
+  transform: translateX(300px); /* move 50px right of center */
+}
+
+.hero-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  object-fit: contain;
+  display: block;
+}

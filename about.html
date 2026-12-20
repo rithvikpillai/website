@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<script>
+function toggleProject(header) {
+  const projectItem = header.parentElement;          // ← the clickable item
+  const content = header.nextElementSibling;
+  const toggleIcon = header.querySelector(".project-toggle");
+
+  // toggle open class on BOTH the content and the project item
+  projectItem.classList.toggle("open");
+  content.classList.toggle("open");
+
+  // Always show "+"
+  toggleIcon.textContent = "+";
+}
+
+function openBlogModal(cardElement) {
+  const title = cardElement.querySelector('h3').textContent;
+  const date = cardElement.querySelector('.blog-date').textContent;
+  const content = cardElement.querySelector('.blog-card-content').innerHTML;
+
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalDate').textContent = date;
+  document.getElementById('modalBody').innerHTML = content;
+
+  document.getElementById('blogModalOverlay').classList.add('active');
+  document.getElementById('blogModal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeBlogModal(event) {
+  // Close if clicking on overlay background itself, not child elements
+  if (event && event.target.id !== 'blogModalOverlay') {
+    return;
+  }
+
+  document.getElementById('blogModalOverlay').classList.remove('active');
+  document.getElementById('blogModal').classList.remove('active');
+  document.body.style.overflow = 'auto';
+}
+</script>
+
+
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <a href="engineering.html">Engineering</a>
+      <a href="construction.html">Construction</a>
+    </div>
+
+    <div class="nav-center">
+      <a href="home.html">Rithvik Pillai</a>
+    </div>
+
+    <div class="nav-right">
+      <a href="blog.html">Blog</a>
+      <a href="about.html">About</a>
+    </div>
+
+    <!-- Burger Menu Button -->
+    <button class="burger-menu-btn" id="burgerMenuBtn">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-header">
+      <button class="close-menu-btn" id="closeMenuBtn">×</button>
+    </div>
+
+    <div class="mobile-menu-content">
+      <h1 class="mobile-menu-title">Rithvik Pillai</h1>
+
+      <nav class="mobile-menu-links">
+        <a href="home.html">Home</a>
+        <a href="engineering.html">Engineering</a>
+        <a href="construction.html">Construction</a>
+        <a href="blog.html">Blog</a>
+        <a href="about.html">About</a>
+      </nav>
+
+      <div class="mobile-menu-footer">
+        <div class="mobile-menu-social">
+          <a href="https://www.linkedin.com/in/rithvikpillai/" target="_blank"><i class="fab fa-linkedin"></i></a>
+          <a href="https://www.youtube.com/@rithvikpillai" target="_blank"><i class="fab fa-youtube"></i></a>
+          <a href="https://github.com/rithvikpillai" target="_blank"><i class="fab fa-github"></i></a>
+        </div>
+
+        <div class="mobile-menu-email">
+          <a href="mailto:rithvik_pillai@outlook.com">rithvik_pillai@outlook.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 1 -->
+  <section class="engineering-banner">
+    <video autoplay muted loop playsinline class="bg-video">
+      <source src="videos/about.mp4" type="video/mp4">
+    </video>
+    <h1>About</h1>
+  </section>
+
+  <!-- SECTION 2 - HEADSHOT SECTION -->
+  <section class="headshot-hero-section">
+    <div class="headshot-text">
+      <p><strong>Hi. My name is Rithvik. <br>I like working on innovative & beautiful things.<br> Technology, building, software or ideas.</strong></p>
+    </div>
+    <div class="headshot-overlay">
+      <img src="headshot.png" alt="Headshot" />
+    </div>
+  </section>
+
+  <!-- SECTION 3 - CONTENT SECTION -->
+  <section class="about-content-section">
+    <div class="content-wrapper">
+      <div class="about-content-left">
+        <h2>About Me</h2>
+        <div class="about-timeline">
+          <p>
+            - Born in the United Arab Emirates (2000)<br>
+            - Moved between the Emirates and grew up in Dubai<br>
+            - Visited Pune & Mumbai in India every summer<br>
+            - Interests in music and computers<br>
+            - Moved to the United States at 17 to study aerospace engineering<br>
+            - Attended Purdue University in Indiana (2017)<br>
+            - Interned at Monumental (formerly Terraform) in Amsterdam, Netherlands doing robotic controls<br>
+            - Graduated with a bachelor's & master's degree in mechanical engineering (I liked it more) in 4.5 years<br>
+            - Joined Daimler Truck North America in Detroit, Michigan doing powertrain controls (2023)<br>
+            - Purchased a classic 1950's home in Redford, Michigan that I'm renovating myself (2025)<br> 
+            <br>
+          </p>
+          <div class="about-closing">
+            <p>
+              Currently, I'm working on profitable projects at work and building myself a beautiful place to call home.<br><br>
+              I enjoy playing guitar, rock-climbing, sauna, self-care, making good food, 
+              spending time with loved ones and making cool stuff like this website!
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="about-content-right">
+        <div class="obsidian-graph">
+          <iframe src="vault_graph.html" style="border: 0; border-radius: 8px;" width="100%" height="600"></iframe>
+          <p class="graph-caption">An Obsidian knowledge graph with physics! Feel free to interact with it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4 - RESUME SECTION -->
+  <section class="resume-section">
+    <div class="resume-container">
+      <div class="resume-content">
+        <div class="resume-text-wrapper">
+          <h2>Resume</h2>
+          <p>A succinct description of relevant work experience & projects.</p>
+        </div>
+
+        <div class="resume-embed-wrapper">
+          <div class="google-doc-embed">
+            <iframe src="https://docs.google.com/document/d/1XsPDDDHg9UwSek__TcOeVhTVwFfSi4DE/preview" width="100%" height="600"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5 (FOOTER) -->
+  <section class="footer-section">
+    <div class="footer-content">
+
+      <div class="footer-social">
+        <a href="https://www.linkedin.com/in/rithvikpillai/" target="_blank"><i class="fab fa-linkedin"></i></a>
+        <a href="https://www.youtube.com/@rithvikpillai" target="_blank"><i class="fab fa-youtube"></i></a>
+        <a href="https://github.com/rithvikpillai" target="_blank"><i class="fab fa-github"></i></a>
+        <a href="mailto:rithvik_pillai@outlook.com"><i class="fa fa-envelope"></i></a>
+      </div>
+
+      <div class="footer-sitemap">
+        <a href="home.html">Home</a>
+        <a href="engineering.html">Engineering</a>
+        <a href="construction.html">Construction</a>
+        <a href="blog.html">Blog</a>
+        <a href="about.html">About</a>
+      </div>
+
+      <div class="footer-credit">
+        Designed & built by Rithvik Pillai
+      </div>
+
+    </div>
+  </section>
+
+</body>
+</html>

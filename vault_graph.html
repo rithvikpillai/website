@@ -1,0 +1,279 @@
+
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <meta charset="utf-8">
+        <style>
+            body { margin: 0; padding: 0; overflow: hidden; background-color: #1e1e1e; }
+            .node { cursor: move; }
+            .link { stroke: #999; stroke-opacity: 0.6; transition: stroke 0.3s, stroke-opacity 0.3s; }
+            text { font-family: Arial, sans-serif; font-size: 12px; pointer-events: none; fill: #888; text-anchor: middle; transition: opacity 0.5s, fill 0.5s, font-size 0.5s, transform 0.5s; }
+            svg { width: 100vw; height: 100vh; }
+            
+            circle { transition: opacity 0.3s, r 0.3s; }
+            
+            .dimmed { opacity: 0.1; }
+            .highlight { opacity: 1; }
+            .connected-link { stroke: #9966ff; stroke-opacity: 0.8; }
+        </style>
+    </head>
+    <body>
+        <div id="graph"></div>
+        <script src="https://d3js.org/d3.v5.min.js"></script>
+        <script>
+            var nodes = [{"id": "2dof kinematic derivations.md", "label": "2dof kinematic derivations", "link_count": 1, "depth": 3, "color": "#aaaaaa"}, {"id": "3d printing  machining.md", "label": "3d printing  machining", "link_count": 1, "depth": 2, "color": "#aaaaaa"}, {"id": "actor-critic reinforcement learning.md", "label": "actor-critic reinforcement learning", "link_count": 1, "depth": 3, "color": "#aaaaaa"}, {"id": "aftertreatment regeneration.md", "label": "aftertreatment regeneration", "link_count": 1, "depth": 3, "color": "#aaaaaa"}, {"id": "backdrivable gearboxes.md", "label": "backdrivable gearboxes", "link_count": 1, "depth": 3, "color": "#aaaaaa"}, {"id": "bathroom exhaust.md", "label": "bathroom exhaust", "link_count": 1, "depth": 2, "color": "#aaaaaa"}, {"id": "bipedal robotics.md", "label": "bipedal robotics", "link_count": 7, "depth": 2, "color": "#aaaaaa"}, {"id": "bldc motors.md", "label": "bldc motors", "link_count": 1, "depth": 3, "color": "#aaaaaa"}, {"id": "c++.md", "label": "c++", "link_count": 1, "depth": 2, "color": "#aaaaaa"}, {"id": "chimney flashing.md", "label": "chimney flashing", "link_count": 1, "depth": 2, "color": "#aaaaaa"}, {"id": "circuits  mechatronics  soldering.md", "label": "circuits  mechatronics  soldering", "link_count": 1, "depth": 2, "color": "#aaaaaa"}, {"id": "claude  gemini  gpt.md", "label": "claude  gemini  gpt", "link_count": 1, "depth": 2, "color": "#aaaaaa"}, {"id": "construction.md", "label": "construction", "link_count": 7, "depth": 1, "color": "#aaaaaa"}, {"id": "controls fundamentals.md", "label": "controls fundamentals", "link_count": 1, "depth": 3, "color": "#aaaaaa"}, {"id": "curtains blinds & doors.md", "label": "curtains blinds & doors", "link_count": 1, "depth": 2, "color": "#aaaaaa"}, {"id": "daimler truck.md", "label": "daimler truck", "link_count": 5, "depth": 2, "color": "#aaaaaa"}, {"id": "differential drive robots.md", "label": "differential drive robots", "link_count": 1, "depth": 3, "color": "#aaaaaa"}, {"id": "dryer install.md", "label": "dryer install", "link_count": 1, "depth": 2, "color": "#aaaaaa"}, {"id": "engine thermal management.md", "label": "engine thermal management", "link_count": 1, "depth": 3, "color": "#aaaaaa"}, {"id": "engineering.md", "label": "engineering", "link_count": 5, "depth": 1, "color": "#aaaaaa"}, {"id": "fleet visualization web application.md", "label": "fleet visualization web application", "link_count": 1, "depth": 3, "color": "#aaaaaa"}, {"id": "fusion 360  catia  cad.md", "label": "fusion 360  catia  cad", "link_count": 1, "depth": 2, "color": "#aaaaaa"}, {"id": "garage roof.md", "label": "garage roof", "link_count": 1, "depth": 2, "color": "#aaaaaa"}, {"id": "git  github.md", "label": "git  github", "link_count": 1, "depth": 2, "color": "#aaaaaa"}, {"id": "html  css  three.js  react.md", "label": "html  css  three.js  react", "link_count": 1, "depth": 2, "color": "#aaaaaa"}, {"id": "isaac sim  isaac lab.md", "label": "isaac sim  isaac lab", "link_count": 1, "depth": 2, "color": "#aaaaaa"}, {"id": "kitchen renovation.md", "label": "kitchen renovation", "link_count": 1, "depth": 2, "color": "#aaaaaa"}, {"id": "managing compute.md", "label": "managing compute", "link_count": 1, "depth": 3, "color": "#aaaaaa"}, {"id": "matlab.md", "label": "matlab", "link_count": 1, "depth": 2, "color": "#aaaaaa"}, {"id": "monumental.md", "label": "monumental", "link_count": 4, "depth": 2, "color": "#aaaaaa"}, {"id": "mortar extrusion control.md", "label": "mortar extrusion control", "link_count": 1, "depth": 3, "color": "#aaaaaa"}, {"id": "on-ecu neural network emissions modeling.md", "label": "on-ecu neural network emissions modeling", "link_count": 1, "depth": 3, "color": "#aaaaaa"}, {"id": "opencv brick segmentation.md", "label": "opencv brick segmentation", "link_count": 1, "depth": 3, "color": "#aaaaaa"}, {"id": "physics simulations.md", "label": "physics simulations", "link_count": 1, "depth": 3, "color": "#aaaaaa"}, {"id": "purdue.md", "label": "purdue", "link_count": 4, "depth": 2, "color": "#aaaaaa"}, {"id": "python.md", "label": "python", "link_count": 1, "depth": 2, "color": "#aaaaaa"}, {"id": "raspberry pi & microcontroller comms.md", "label": "raspberry pi & microcontroller comms", "link_count": 1, "depth": 3, "color": "#aaaaaa"}, {"id": "rithvik.md", "label": "rithvik", "link_count": 3, "depth": 0, "color": "#aaaaaa"}, {"id": "sensor deployment system.md", "label": "sensor deployment system", "link_count": 1, "depth": 3, "color": "#aaaaaa"}, {"id": "simulink.md", "label": "simulink", "link_count": 1, "depth": 2, "color": "#aaaaaa"}, {"id": "tools.md", "label": "tools", "link_count": 12, "depth": 1, "color": "#aaaaaa"}];
+            var links = [{"source": "bipedal robotics.md", "target": "physics simulations.md"}, {"source": "bipedal robotics.md", "target": "bldc motors.md"}, {"source": "bipedal robotics.md", "target": "backdrivable gearboxes.md"}, {"source": "bipedal robotics.md", "target": "raspberry pi & microcontroller comms.md"}, {"source": "bipedal robotics.md", "target": "actor-critic reinforcement learning.md"}, {"source": "bipedal robotics.md", "target": "managing compute.md"}, {"source": "construction.md", "target": "dryer install.md"}, {"source": "construction.md", "target": "chimney flashing.md"}, {"source": "construction.md", "target": "garage roof.md"}, {"source": "construction.md", "target": "bathroom exhaust.md"}, {"source": "construction.md", "target": "kitchen renovation.md"}, {"source": "construction.md", "target": "curtains blinds & doors.md"}, {"source": "daimler truck.md", "target": "aftertreatment regeneration.md"}, {"source": "daimler truck.md", "target": "engine thermal management.md"}, {"source": "daimler truck.md", "target": "on-ecu neural network emissions modeling.md"}, {"source": "daimler truck.md", "target": "fleet visualization web application.md"}, {"source": "engineering.md", "target": "purdue.md"}, {"source": "engineering.md", "target": "monumental.md"}, {"source": "engineering.md", "target": "daimler truck.md"}, {"source": "engineering.md", "target": "bipedal robotics.md"}, {"source": "monumental.md", "target": "2dof kinematic derivations.md"}, {"source": "monumental.md", "target": "opencv brick segmentation.md"}, {"source": "monumental.md", "target": "mortar extrusion control.md"}, {"source": "purdue.md", "target": "controls fundamentals.md"}, {"source": "purdue.md", "target": "differential drive robots.md"}, {"source": "purdue.md", "target": "sensor deployment system.md"}, {"source": "rithvik.md", "target": "engineering.md"}, {"source": "rithvik.md", "target": "construction.md"}, {"source": "rithvik.md", "target": "tools.md"}, {"source": "tools.md", "target": "matlab.md"}, {"source": "tools.md", "target": "simulink.md"}, {"source": "tools.md", "target": "python.md"}, {"source": "tools.md", "target": "c++.md"}, {"source": "tools.md", "target": "html  css  three.js  react.md"}, {"source": "tools.md", "target": "isaac sim  isaac lab.md"}, {"source": "tools.md", "target": "git  github.md"}, {"source": "tools.md", "target": "claude  gemini  gpt.md"}, {"source": "tools.md", "target": "3d printing  machining.md"}, {"source": "tools.md", "target": "circuits  mechatronics  soldering.md"}, {"source": "tools.md", "target": "fusion 360  catia  cad.md"}];
+            var colorGroups = [];
+            
+            // Node depth settings
+            const NODE_DEPTH = 5;
+
+            var width = window.innerWidth;
+            var height = window.innerHeight;
+
+            var svg = d3.select("#graph")
+                .append("svg")
+                .attr("width", width)
+                .attr("height", height);
+
+            // Add arrow marker definitions
+            svg.append("defs").selectAll("marker")
+                .data(["arrowhead"])
+                .enter().append("marker")
+                .attr("id", d => d)
+                .attr("markerWidth", 10)
+                .attr("markerHeight", 10)
+                .attr("refX", 15)
+                .attr("refY", 3)
+                .attr("orient", "auto")
+                .append("polygon")
+                .attr("points", "0 0, 10 3, 0 6")
+                .attr("fill", "#999");
+
+            var g = svg.append("g");
+
+            var zoom = d3.zoom()
+                .scaleExtent([0.1, 4])
+                .on("zoom", zoomed);
+
+            svg.call(zoom);
+
+            function zoomed() {
+                g.attr("transform", d3.event.transform);
+            }
+
+            function customForce(alpha) {
+                const centerX = width / 2;
+                const centerY = height / 2;
+                const strength = 0.05;
+
+                for (let i = 0; i < nodes.length; i++) {
+                    const node = nodes[i];
+                    node.vx += (centerX - node.x) * strength * alpha;
+                    node.vy += (centerY - node.y) * strength * alpha;
+                }
+            }
+
+            var simulation = d3.forceSimulation(nodes)
+                .force("link", d3.forceLink(links).id(d => d.id).distance(d => {
+                    const sourceLinks = links.filter(link => link.source.id === d.source.id || link.target.id === d.source.id).length;
+                    const targetLinks = links.filter(link => link.source.id === d.target.id || link.target.id === d.target.id).length;
+                    return Math.min(150, Math.max(50, (sourceLinks + targetLinks) * 10));
+                }))
+                .force("charge", d3.forceManyBody().strength(-300))
+                .force("center", d3.forceCenter(width / 2, height / 2))
+                .force("custom", customForce)
+                .force("collision", labelCollision())
+                .alphaDecay(0.02)
+                .alphaMin(0.001)
+                .on("tick", ticked);
+
+            var link = g.append("g")
+                .attr("class", "links")
+                .selectAll("line")
+                .data(links)
+                .enter().append("line")
+                .attr("class", "link")
+                .attr("marker-end", "url(#arrowhead)");
+
+            var node = g.append("g")
+                .attr("class", "nodes")
+                .selectAll("circle")
+                .data(nodes)
+                .enter().append("circle")
+                .attr("class", "node")
+                .attr("r", function(d) {
+                    // Scale node size based on depth
+                    var depthMultiplier = 1.0;
+                    if (d.depth === 0) {
+                        depthMultiplier = 3;  // Largest for root node
+                    } else if (d.depth === 1) {
+                        depthMultiplier = 2; // Medium for depth 1
+                    }
+                    // depth 2+ stay at 1.0x (current size)
+                    
+                    var radius = (5 + Math.sqrt(d.link_count)) * depthMultiplier;
+                    return radius;
+                })
+                .attr("fill", function(d) {
+                    return d.color;
+                })
+                .on("mouseenter", function(d) {
+                    // Find connected nodes and edges
+                    const connectedNodeIds = new Set([d.id]);
+                    const connectedEdges = [];
+                    
+                    links.forEach(link => {
+                        if (link.source.id === d.id || link.target.id === d.id) {
+                            connectedEdges.push(link);
+                            connectedNodeIds.add(link.source.id);
+                            connectedNodeIds.add(link.target.id);
+                        }
+                    });
+                    
+                    // Change hovered node to purple
+                    d3.select(this).attr("fill", "#9966ff");
+                    
+                    // Change text for hovered node to white and move down
+                    text.filter(text_d => text_d.id === d.id)
+                        .style("fill", "#fff")
+                        .style("transform", "translateY(5px)")
+                        .style("font-size", "14px");
+                    
+                    // Dim non-connected nodes and text
+                    node.classed("dimmed", function(node_d) {
+                        return !connectedNodeIds.has(node_d.id);
+                    });
+                    
+                    text.classed("dimmed", function(text_d) {
+                        return !connectedNodeIds.has(text_d.id);
+                    });
+                    
+                    // Highlight connected links, dim non-connected
+                    link.classed("connected-link", function(link_d) {
+                        return connectedEdges.includes(link_d);
+                    }).classed("dimmed", function(link_d) {
+                        return !connectedEdges.includes(link_d);
+                    });
+                })
+                .on("mouseleave", function(d) {
+                    // Restore original color
+                    d3.select(this).attr("fill", function() { return d.color; });
+                    
+                    // Restore text to grey and original position
+                    text.filter(text_d => text_d.id === d.id)
+                        .style("fill", "#888")
+                        .style("transform", "translateY(0px)")
+                        .style("font-size", "12px");
+                    
+                    // Remove all highlights and dimming
+                    node.classed("dimmed", false);
+                    text.classed("dimmed", false);
+                    link.classed("connected-link", false);
+                    link.classed("dimmed", false);
+                })
+                .call(d3.drag()
+                    .on("start", dragstarted)
+                    .on("drag", dragged)
+                    .on("end", dragended));
+
+            var text = g.append("g")
+                .attr("class", "texts")
+                .selectAll("text")
+                .data(nodes)
+                .enter().append("text")
+                .attr("x", 0)
+                .attr("y", 20)
+                .attr("dy", 0)
+                .text(d => d.label)
+                .on("mouseenter", function(d) {
+                    // Change text to white and move down
+                    d3.select(this)
+                        .attr("fill", "#fff")
+                        .attr("dy", 5);
+                })
+                .on("mouseleave", function(d) {
+                    // Return text to grey and original position
+                    d3.select(this)
+                        .attr("fill", "#888")
+                        .attr("dy", 0);
+                });
+
+            function ticked() {
+                link
+                    .attr("x1", d => d.source.x)
+                    .attr("y1", d => d.source.y)
+                    .attr("x2", d => d.target.x)
+                    .attr("y2", d => d.target.y);
+
+                node
+                    .attr("cx", d => d.x)
+                    .attr("cy", d => d.y);
+
+                text
+                    .attr("x", d => d.x)
+                    .attr("y", function(d) {
+                        // Calculate text padding based on node depth multiplier
+                        let depthMultiplier = 1.0;
+                        if (d.depth === 0) {
+                            depthMultiplier = 3;  // Largest for root node
+                        } else if (d.depth === 1) {
+                            depthMultiplier = 2; // Medium for depth 1
+                        }
+                        
+                        // Calculate node radius
+                        const radius = (5 + Math.sqrt(d.link_count)) * depthMultiplier;
+                        // Position text below node with padding proportional to size
+                        return d.y + radius + 10;
+                    });
+            }
+
+            function dragstarted(d) {
+                if (!d3.event.active) simulation.alphaTarget(0.3).restart();
+                d.fx = d.x;
+                d.fy = d.y;
+            }
+
+            function dragged(d) {
+                d.fx = d3.event.x;
+                d.fy = d3.event.y;
+            }
+
+            function dragended(d) {
+                if (!d3.event.active) simulation.alphaTarget(0);
+                d.fx = null;
+                d.fy = null;
+            }
+
+            function labelCollision() {
+                var alpha = 0.5;
+                return function() {
+                    for (var i = 0; i < nodes.length; i++) {
+                        for (var j = i + 1; j < nodes.length; j++) {
+                            var nodeA = nodes[i];
+                            var nodeB = nodes[j];
+                            if (nodeA === nodeB) continue;
+
+                            var dx = nodeA.x - nodeB.x;
+                            var dy = nodeA.y - nodeB.y;
+                            var distance = Math.sqrt(dx * dx + dy * dy);
+                            var minDistance = 20;
+
+                            if (distance < minDistance) {
+                                var moveFactor = (minDistance - distance) / distance * alpha;
+                                var mx = dx * moveFactor;
+                                var my = dy * moveFactor;
+                                nodeA.x += mx;
+                                nodeA.y += my;
+                                nodeB.x -= mx;
+                                nodeB.y -= my;
+                            }
+                        }
+                    }
+                };
+            }
+
+        </script>
+    </body>
+    </html>
+    

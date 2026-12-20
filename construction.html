@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Construction</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<script>
+function toggleProject(header) {
+  const projectItem = header.parentElement;          // ← the clickable item
+  const content = header.nextElementSibling;
+  const toggleIcon = header.querySelector(".project-toggle");
+
+  // toggle open class on BOTH the content and the project item
+  projectItem.classList.toggle("open");
+  content.classList.toggle("open");
+
+  // Always show "+"
+  toggleIcon.textContent = "+";
+}
+
+function expandAllUnsecured(button) {
+  const projectItems = document.querySelectorAll('.project-item:not(.requires-auth)');
+  const isExpanded = button.textContent === 'Collapse All';
+  
+  projectItems.forEach(item => {
+    const header = item.querySelector('.project-header');
+    const content = item.querySelector('.project-content');
+    const toggleIcon = header.querySelector('.project-toggle');
+    
+    if (isExpanded) {
+      // Collapse
+      item.classList.remove('open');
+      content.classList.remove('open');
+      toggleIcon.textContent = '+';
+    } else {
+      // Expand
+      item.classList.add('open');
+      content.classList.add('open');
+      toggleIcon.textContent = '+';
+    }
+  });
+  
+  // Toggle button text
+  button.textContent = isExpanded ? 'Expand All' : 'Collapse All';
+}
+</script>
+
+
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <a href="engineering.html">Engineering</a>
+      <a href="construction.html">Construction</a>
+    </div>
+
+    <div class="nav-center">
+      <a href="home.html">Rithvik Pillai</a>
+    </div>
+
+    <div class="nav-right">
+      <a href="blog.html">Blog</a>
+      <a href="about.html">About</a>
+    </div>
+
+    <!-- Burger Menu Button -->
+    <button class="burger-menu-btn" id="burgerMenuBtn">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-header">
+      <button class="close-menu-btn" id="closeMenuBtn">×</button>
+    </div>
+
+    <div class="mobile-menu-content">
+      <h1 class="mobile-menu-title">Rithvik Pillai</h1>
+
+      <nav class="mobile-menu-links">
+        <a href="home.html">Home</a>
+        <a href="engineering.html">Engineering</a>
+        <a href="construction.html">Construction</a>
+        <a href="blog.html">Blog</a>
+        <a href="about.html">About</a>
+      </nav>
+
+      <div class="mobile-menu-footer">
+        <div class="mobile-menu-social">
+          <a href="https://www.linkedin.com/in/rithvikpillai/" target="_blank"><i class="fab fa-linkedin"></i></a>
+          <a href="https://www.youtube.com/@rithvikpillai" target="_blank"><i class="fab fa-youtube"></i></a>
+          <a href="https://github.com/rithvikpillai" target="_blank"><i class="fab fa-github"></i></a>
+        </div>
+
+        <div class="mobile-menu-email">
+          <a href="mailto:rithvik_pillai@outlook.com">rithvik_pillai@outlook.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 1 -->
+  <section class="engineering-banner">
+    <video autoplay muted loop playsinline class="bg-video">
+      <source src="videos/construction.mp4" type="video/mp4">
+    </video>
+    <h1>Construction</h1>
+  </section>
+
+  <section class="projects-section">
+  <div class="content-wrapper">
+    <div class="projects-grid">
+      <div class="project-category">
+        <div class="category-header">
+          <h3>The Lenore House</h3>
+          <span class="expand-all-btn" onclick="expandAllUnsecured(this)">Expand All</span>
+        </div>
+        <div class="project-item">
+          <div class="project-header" onclick="toggleProject(this)">
+            <span>Dryer Gas & Air Ventilation</span>
+            <span class="project-toggle">+</span>
+          </div>
+          <div class="project-content project-content-dryer">
+            <div class="project-content-left">
+              <p>
+                - Switched the washer and dryer<br>
+                - Added rigid piping to the exhaust system of the house with minmal bends<br>
+                - Installed flexible exhaust piping to the dryer (under 4 ft)<br>
+                - Replaced 25 ft+ of flexible copper tube with rigid black iron and a closed-ball valve<br>
+                - Added a carbon monoxide detector and smoke detector<br>
+                - Removed old curtains<br>
+              </p>
+            </div>
+
+            <div class="project-content-images-wrapper">
+              <div class="project-content-right-dryer">
+                <img src="dryer.png" alt="Placeholder image" />
+              </div>
+              
+              <div class="project-content-right-gas">
+                <img src="gas.png" alt="Placeholder image" />
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <div class="project-item">
+          <div class="project-header" onclick="toggleProject(this)">
+            <span>Chimney Flashing & Shingles Rework</span>
+            <span class="project-toggle">+</span>
+          </div>
+          <div class="project-content project-content-chimney">
+            <div class="project-content-left">
+              <p>
+                - Removed old shingles and inadequate step flashing around chimney<br>
+                - Replaced old and rotted wood with 2x4 studs & plywood<br>
+                - Raised ledge height to better divert water<br>
+                - Waterproofed with Ice-Water Shield paper up to 4 in<br>
+                - Installed step flashing and bi-directional shingle layers<br> 
+                - Installed and caulked counter flashing<br>
+                - Caulked all top layer nails & directional cuts<br>
+                - Installed chimney caps on exposed flues<br>
+              </p>
+            
+            </div>
+
+            <div class="project-content-right">
+              <img src="chimney.png" alt="Placeholder image" />
+            </div>
+          </div>
+        </div>
+        <div class="project-item">
+          <div class="project-header" onclick="toggleProject(this)">
+            <span>Garage Roof</span>
+            <span class="project-toggle">+</span>
+          </div>
+          <div class="project-content project-content-chimney">
+            <div class="project-content-left">
+              <p>
+                - Purchased shingles, drip edge, nails, paper and 1x10 boards (Fri afternoon)<br>
+                - Removed all old shingles & replaced rotted boards (Fri evening)<br>
+                - Rented nail gun, air compressor and hose (Sat morning)<br>
+                - Removed all nails, installed felt paper, carried up materials (Sat afternoon)<br>
+                - Installed starter strip & drip edge all around roof (Sat evening)<br>
+                - Installed 1/4 of the roof shingles (Sat evening)<br>
+                - Installed rest of the shingles and roof & HVAC unit vents (Sunday day) <br>
+                - Installed cap & ridge shingles and caulked exposed nails (Sunday night)<br>
+              </p>
+            </div>
+
+            <div class="project-content-right">
+              <img src="roof.png" alt="Placeholder image" />
+            </div>
+          </div>
+        </div>
+        <div class="project-item">
+          <div class="project-header" onclick="toggleProject(this)">
+            <span>Bathroom Exhaust Fan Install</span>
+            <span class="project-toggle">+</span>
+          </div>
+          <div class="project-content project-content-chimney">
+            <div class="project-content-left">
+              <p>
+                - Removed old light fixture<br>
+                - Measured new hole under an appopriate joist and centered to the shower<br>
+                - Cut hole with oscillating multi-tool<br>
+                - Re-wired the old light to the bathroom exhaust fan<br>
+                - Installed the fan body and cover<br>
+                - Installed roof vent, attached exhaust tube & insulated with fiberglass<br>
+              </p>
+            </div>
+
+            <div class="project-content-right">
+              <img src="bathroom-exhaust.png" alt="Placeholder image" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="doc-section-container">
+        <div class="doc-text-wrapper">
+          <h2>Documentation</h2>
+          <p>
+            Review the detailed notes and updates for The Lenore House construction project below.
+          </p>
+        </div>
+
+        <div class="doc-embed-wrapper">
+          <div class="google-doc-embed">
+            <iframe src="https://docs.google.com/document/d/1kJ5lBlmaDPxXtepfSAVF65eReG-rXKncbcLyY7FHR2E/preview" width="100%" height="600"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <!-- SECTION 5 (FOOTER) -->
+  <section class="footer-section">
+    <div class="footer-content">
+
+      <div class="footer-social">
+        <a href="https://www.linkedin.com/in/rithvikpillai/" target="_blank"><i class="fab fa-linkedin"></i></a>
+        <a href="https://www.youtube.com/@rithvikpillai" target="_blank"><i class="fab fa-youtube"></i></a>
+        <a href="https://github.com/rithvikpillai" target="_blank"><i class="fab fa-github"></i></a>
+        <a href="mailto:rithvik_pillai@outlook.com"><i class="fa fa-envelope"></i></a>
+      </div>
+
+      <div class="footer-sitemap">
+        <a href="home.html">Home</a>
+        <a href="engineering.html">Engineering</a>
+        <a href="construction.html">Construction</a>
+        <a href="blog.html">Blog</a>
+        <a href="about.html">About</a>
+      </div>
+
+      <div class="footer-credit">
+        Designed & built by Rithvik Pillai
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    const burgerMenuBtn = document.getElementById('burgerMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const closeMenuBtn = document.getElementById('closeMenuBtn');
+    const mobileMenuLinks = document.querySelectorAll('.mobile-menu-links a');
+    const body = document.body;
+
+    // Open menu
+    burgerMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.add('active');
+      burgerMenuBtn.classList.add('active');
+      body.classList.add('menu-open');
+    });
+
+    // Close menu
+    closeMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.remove('active');
+      burgerMenuBtn.classList.remove('active');
+      body.classList.remove('menu-open');
+    });
+
+    // Close menu when a link is clicked
+    mobileMenuLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('active');
+        burgerMenuBtn.classList.remove('active');
+        body.classList.remove('menu-open');
+      });
+    });
+
+    // Close menu when clicking outside
+    mobileMenu.addEventListener('click', (e) => {
+      if (e.target === mobileMenu) {
+        mobileMenu.classList.remove('active');
+        burgerMenuBtn.classList.remove('active');
+        body.classList.remove('menu-open');
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <a href="engineering.html">Engineering</a>
+      <a href="construction.html">Construction</a>
+    </div>
+
+    <div class="nav-center">
+      <a href="home.html">Rithvik Pillai</a>
+    </div>
+
+    <div class="nav-right">
+      <a href="blog.html">Blog</a>
+      <a href="about.html">About</a>
+    </div>
+
+    <!-- Burger Menu Button -->
+    <button class="burger-menu-btn" id="burgerMenuBtn">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-header">
+      <button class="close-menu-btn" id="closeMenuBtn">×</button>
+    </div>
+
+    <div class="mobile-menu-content">
+      <h1 class="mobile-menu-title">Rithvik Pillai</h1>
+
+      <nav class="mobile-menu-links">
+        <a href="home.html">Home</a>
+        <a href="engineering.html">Engineering</a>
+        <a href="construction.html">Construction</a>
+        <a href="blog.html">Blog</a>
+        <a href="about.html">About</a>
+      </nav>
+
+      <div class="mobile-menu-footer">
+        <div class="mobile-menu-social">
+          <a href="https://www.linkedin.com/in/rithvikpillai/" target="_blank"><i class="fab fa-linkedin"></i></a>
+          <a href="https://www.youtube.com/@rithvikpillai" target="_blank"><i class="fab fa-youtube"></i></a>
+          <a href="https://github.com/rithvikpillai" target="_blank"><i class="fab fa-github"></i></a>
+        </div>
+
+        <div class="mobile-menu-email">
+          <a href="mailto:rithvik_pillai@outlook.com">rithvik_pillai@outlook.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 1 -->
+<section class="hero-section">
+  <video autoplay muted loop playsinline class="bg-video">
+    <source src="videos/engineering.mp4" type="video/mp4">
+  </video>
+  <h1><a href="engineering.html">Engineering</a></h1>
+</section>
+
+<section class="hero-section">
+  <video autoplay muted loop playsinline class="bg-video">
+    <source src="videos/construction.mp4" type="video/mp4">
+  </video>
+  <h1><a href="construction.html">Construction</a></h1>
+</section>
+
+<section class="hero-section">
+  <video autoplay muted loop playsinline class="bg-video">
+    <source src="videos/blog.mp4" type="video/mp4">
+  </video>
+  <h1><a href="blog.html">Blog</a></h1>
+</section>
+
+<section class="hero-section">
+  <video autoplay muted loop playsinline class="bg-video">
+    <source src="videos/about.mp4" type="video/mp4">
+  </video>
+  <h1><a href="about.html">About</a></h1>
+</section>
+
+
+  <!-- SECTION 5 (FOOTER) -->
+  <section class="footer-section">
+    <div class="footer-content">
+
+      <div class="footer-social">
+        <a href="https://www.linkedin.com/in/rithvikpillai/" target="_blank"><i class="fab fa-linkedin"></i></a>
+        <a href="https://www.youtube.com/@rithvikpillai" target="_blank"><i class="fab fa-youtube"></i></a>
+        <a href="https://github.com/rithvikpillai" target="_blank"><i class="fab fa-github"></i></a>
+        <a href="mailto:rithvik_pillai@outlook.com"><i class="fa fa-envelope"></i></a>
+      </div>
+
+      <div class="footer-sitemap">
+        <a href="home.html">Home</a>
+        <a href="engineering.html">Engineering</a>
+        <a href="construction.html">Construction</a>
+        <a href="blog.html">Blog</a>
+        <a href="about.html">About</a>
+      </div>
+
+      <div class="footer-credit">
+        Designed & built by Rithvik Pillai
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    const burgerMenuBtn = document.getElementById('burgerMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const closeMenuBtn = document.getElementById('closeMenuBtn');
+    const mobileMenuLinks = document.querySelectorAll('.mobile-menu-links a');
+    const body = document.body;
+
+    // Open menu
+    burgerMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.add('active');
+      burgerMenuBtn.classList.add('active');
+      body.classList.add('menu-open');
+    });
+
+    // Close menu
+    closeMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.remove('active');
+      burgerMenuBtn.classList.remove('active');
+      body.classList.remove('menu-open');
+    });
+
+    // Close menu when a link is clicked
+    mobileMenuLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('active');
+        burgerMenuBtn.classList.remove('active');
+        body.classList.remove('menu-open');
+      });
+    });
+
+    // Close menu when clicking outside
+    mobileMenu.addEventListener('click', (e) => {
+      if (e.target === mobileMenu) {
+        mobileMenu.classList.remove('active');
+        burgerMenuBtn.classList.remove('active');
+        body.classList.remove('menu-open');
+      }
+    });
+  </script>
+</body>
+</html>

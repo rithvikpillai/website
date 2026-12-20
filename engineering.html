@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Engineering</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<script>
+function toggleProject(header) {
+  const projectItem = header.parentElement;          // ← the clickable item
+  const content = header.nextElementSibling;
+  const toggleIcon = header.querySelector(".project-toggle");
+
+  // Check if this is the first project (Fleet Visualizer) which needs security question
+  if (projectItem.classList.contains("requires-auth") && !projectItem.classList.contains("authenticated")) {
+    openSecurityModal(header);
+    return;
+  }
+
+  // toggle open class on BOTH the content and the project item
+  projectItem.classList.toggle("open");
+  content.classList.toggle("open");
+
+  // Always show "+"
+  toggleIcon.textContent = "+";
+}
+
+function openSecurityModal(header) {
+  document.getElementById('securityModalOverlay').classList.add('active');
+  document.getElementById('securityModal').classList.add('active');
+  document.getElementById('securityAnswer').value = '';
+  document.getElementById('securityError').textContent = '';
+  document.getElementById('securityAnswer').focus();
+  
+  // Store reference to the header for later
+  window.currentSecurityHeader = header;
+}
+
+function closeSecurityModal() {
+  document.getElementById('securityModalOverlay').classList.remove('active');
+  document.getElementById('securityModal').classList.remove('active');
+  window.currentSecurityHeader = null;
+}
+
+function submitSecurityAnswer() {
+  const answer = document.getElementById('securityAnswer').value.trim().toLowerCase();
+  const correctAnswer = 'enlighten'; // Change this to your desired answer
+  const errorDiv = document.getElementById('securityError');
+  
+  if (answer === correctAnswer) {
+    // Mark as authenticated and proceed
+    const header = window.currentSecurityHeader;
+    const projectItem = header.parentElement;
+    projectItem.classList.add('authenticated');
+    
+    closeSecurityModal();
+    
+    // Now toggle the project open
+    const content = header.nextElementSibling;
+    const toggleIcon = header.querySelector(".project-toggle");
+    projectItem.classList.add("open");
+    content.classList.add("open");
+    toggleIcon.textContent = "+";
+  } else {
+    errorDiv.textContent = 'Incorrect';
+    errorDiv.style.color = '#d32f2f';
+  }
+}
+
+function handleSecurityKeyPress(event) {
+  if (event.key === 'Enter') {
+    submitSecurityAnswer();
+  } else if (event.key === 'Escape') {
+    closeSecurityModal();
+  }
+}
+
+document.addEventListener('keydown', function(event) {
+  if (event.key === 'Escape') {
+    const modal = document.getElementById('securityModal');
+    if (modal && modal.classList.contains('active')) {
+      closeSecurityModal();
+    }
+  }
+});
+
+function expandAllUnsecured(button) {
+  const projectItems = document.querySelectorAll('.project-item:not(.requires-auth)');
+  const isExpanded = button.textContent === 'Collapse All';
+  
+  projectItems.forEach(item => {
+    const header = item.querySelector('.project-header');
+    const content = item.querySelector('.project-content');
+    const toggleIcon = header.querySelector('.project-toggle');
+    
+    if (isExpanded) {
+      // Collapse
+      item.classList.remove('open');
+      content.classList.remove('open');
+      toggleIcon.textContent = '+';
+    } else {
+      // Expand
+      item.classList.add('open');
+      content.classList.add('open');
+      toggleIcon.textContent = '+';
+    }
+  });
+  
+  // Toggle button text
+  button.textContent = isExpanded ? 'Expand All' : 'Collapse All';
+}
+</script>
+
+
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <a href="engineering.html">Engineering</a>
+      <a href="construction.html">Construction</a>
+    </div>
+
+    <div class="nav-center">
+      <a href="home.html">Rithvik Pillai</a>
+    </div>
+
+    <div class="nav-right">
+      <a href="blog.html">Blog</a>
+      <a href="about.html">About</a>
+    </div>
+
+    <!-- Burger Menu Button -->
+    <button class="burger-menu-btn" id="burgerMenuBtn">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-header">
+      <button class="close-menu-btn" id="closeMenuBtn">×</button>
+    </div>
+
+    <div class="mobile-menu-content">
+      <h1 class="mobile-menu-title">Rithvik Pillai</h1>
+
+      <nav class="mobile-menu-links">
+        <a href="home.html">Home</a>
+        <a href="engineering.html">Engineering</a>
+        <a href="construction.html">Construction</a>
+        <a href="blog.html">Blog</a>
+        <a href="about.html">About</a>
+      </nav>
+
+      <div class="mobile-menu-footer">
+        <div class="mobile-menu-social">
+          <a href="https://www.linkedin.com/in/rithvikpillai/" target="_blank"><i class="fab fa-linkedin"></i></a>
+          <a href="https://www.youtube.com/@rithvikpillai" target="_blank"><i class="fab fa-youtube"></i></a>
+          <a href="https://github.com/rithvikpillai" target="_blank"><i class="fab fa-github"></i></a>
+        </div>
+
+        <div class="mobile-menu-email">
+          <a href="mailto:rithvik_pillai@outlook.com">rithvik_pillai@outlook.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 1 -->
+  <section class="engineering-banner">
+    <video autoplay muted loop playsinline class="bg-video">
+      <source src="videos/engineering.mp4" type="video/mp4">
+    </video>
+    <h1>Engineering</h1>
+  </section>
+
+  <section class="projects-section">
+  <div class="content-wrapper">
+    <div class="projects-grid">
+      <div class="project-category">
+        <div class="category-header">
+          <h3>Professional</h3>
+          <span class="expand-all-btn" onclick="expandAllUnsecured(this)">Expand All</span>
+        </div>
+        <div class="project-item">
+          <div class="project-header" onclick="toggleProject(this)">
+            <div class="project-header-content">
+              <span>Fleet Visualizer Web Application</span>
+              <span class="project-tag data">Data Visualization</span>
+            </div>
+            <span class="project-toggle">+</span>
+          </div>
+          <div class="project-content">
+            <div class="project-content-left">
+              <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse 
+                aliquet, mauris vel convallis placerat, dolor sem consequat nisl, non 
+                efficitur urna sapien sit amet lorem. Fusce posuere, arcu id lobortis 
+                suscipit, nisi erat sodales lorem, et bibendum libero sapien sed neque.
+              </p>
+              <p>
+                Donec feugiat, odio nec interdum sagittis, lorem urna ultrices magna, 
+                eget vulputate ex ipsum a libero. Nam eget libero eget ipsum porttitor 
+                tempus. Integer nec elit ac augue tincidunt volutpat quis in leo.
+              </p>
+            </div>
+
+            <div class="project-content-right">
+              <img src="engineering-post1.png" alt="Placeholder image" />
+            </div>
+          </div>
+
+        </div>
+        <div class="project-item">
+          <div class="project-header" onclick="toggleProject(this)">
+            <div class="project-header-content">
+              <span>Neural Network Emissions Modeling</span>
+              <span class="project-tag data">Machine Learning</span>
+            </div>
+            <span class="project-toggle">+</span>
+          </div>
+          <div class="project-content">
+            <div class="project-content-left">
+              <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse 
+                aliquet, mauris vel convallis placerat, dolor sem consequat nisl, non 
+                efficitur urna sapien sit amet lorem. Fusce posuere, arcu id lobortis 
+                suscipit, nisi erat sodales lorem, et bibendum libero sapien sed neque.
+              </p>
+              <p>
+                Donec feugiat, odio nec interdum sagittis, lorem urna ultrices magna, 
+                eget vulputate ex ipsum a libero. Nam eget libero eget ipsum porttitor 
+                tempus. Integer nec elit ac augue tincidunt volutpat quis in leo.
+              </p>
+            </div>
+
+            <div class="project-content-right">
+              <img src="engineering-post1.png" alt="Placeholder image" />
+            </div>
+          </div>
+
+        </div>
+        <div class="project-item">
+          <div class="project-header" onclick="toggleProject(this)">
+            <div class="project-header-content">
+              <span>Powertrain Thermal Management & Regeneration Policies</span>
+              <span class="project-tag controls">Automotive Controls</span>
+            </div>
+            <span class="project-toggle">+</span>
+          </div>
+          <div class="project-content">
+            <div class="project-content-left">
+              <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse 
+                aliquet, mauris vel convallis placerat, dolor sem consequat nisl, non 
+                efficitur urna sapien sit amet lorem. Fusce posuere, arcu id lobortis 
+                suscipit, nisi erat sodales lorem, et bibendum libero sapien sed neque.
+              </p>
+              <p>
+                Donec feugiat, odio nec interdum sagittis, lorem urna ultrices magna, 
+                eget vulputate ex ipsum a libero. Nam eget libero eget ipsum porttitor 
+                tempus. Integer nec elit ac augue tincidunt volutpat quis in leo.
+              </p>
+            </div>
+
+            <div class="project-content-right">
+              <img src="engineering-post1.png" alt="Placeholder image" />
+            </div>
+          </div>
+        </div>
+        <div class="project-item">
+          <div class="project-header" onclick="toggleProject(this)">
+            <div class="project-header-content">
+              <span>OpenCV Brick Segmentation & Mortar Extrusion Control</span>
+              <span class="project-tag robotics">Robotics</span>
+            </div>
+            <span class="project-toggle">+</span>
+          </div>
+          <div class="project-content">
+            <div class="project-content-left">
+              <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse 
+                aliquet, mauris vel convallis placerat, dolor sem consequat nisl, non 
+                efficitur urna sapien sit amet lorem. Fusce posuere, arcu id lobortis 
+                suscipit, nisi erat sodales lorem, et bibendum libero sapien sed neque.
+              </p>
+              <p>
+                Donec feugiat, odio nec interdum sagittis, lorem urna ultrices magna, 
+                eget vulputate ex ipsum a libero. Nam eget libero eget ipsum porttitor 
+                tempus. Integer nec elit ac augue tincidunt volutpat quis in leo.
+              </p>
+            </div>
+
+            <div class="project-content-right">
+              <div class="terraform-image">
+                <img src="terraform.png" alt="Placeholder image" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-item">
+          <div class="project-header" onclick="toggleProject(this)">
+            <div class="project-header-content">
+              <span>2DOF Kinematic Solution - Straight Line & Constant Velocity </span>
+              <span class="project-tag robotics">Robotics</span>
+            </div>
+            <span class="project-toggle">+</span>
+          </div>
+          <div class="project-content">
+            <div class="project-content-left">
+              <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse 
+                aliquet, mauris vel convallis placerat, dolor sem consequat nisl, non 
+                efficitur urna sapien sit amet lorem. Fusce posuere, arcu id lobortis 
+                suscipit, nisi erat sodales lorem, et bibendum libero sapien sed neque.
+              </p>
+              <p>
+                Donec feugiat, odio nec interdum sagittis, lorem urna ultrices magna, 
+                eget vulputate ex ipsum a libero. Nam eget libero eget ipsum porttitor 
+                tempus. Integer nec elit ac augue tincidunt volutpat quis in leo.
+              </p>
+            </div>
+
+            <div class="project-content-right">
+              <div class="project-pdf-embed">
+                <embed src="terraform_takehome.pdf#toolbar=0" type="application/pdf" width="100%" height="600px" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+            <!-- Second box: Academic  -->
+    <div class="projects-grid">
+      <div class="project-category">
+        <h3>Academic</h3>
+        <div class="project-item">
+          <div class="project-header" onclick="toggleProject(this)">
+            <div class="project-header-content">
+              <span>3-Wheeled Differential Drive Robot</span>
+              <span class="project-tag robotics">Robotics</span>
+            </div>
+            <span class="project-toggle">+</span>
+          </div>
+          <div class="project-content">
+            <div class="project-content-left">
+              <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse 
+                aliquet, mauris vel convallis placerat, dolor sem consequat nisl, non 
+                efficitur urna sapien sit amet lorem. Fusce posuere, arcu id lobortis 
+                suscipit, nisi erat sodales lorem, et bibendum libero sapien sed neque.
+              </p>
+              <p>
+                Donec feugiat, odio nec interdum sagittis, lorem urna ultrices magna, 
+                eget vulputate ex ipsum a libero. Nam eget libero eget ipsum porttitor 
+                tempus. Integer nec elit ac augue tincidunt volutpat quis in leo.
+              </p>
+            </div>
+
+            <div class="project-content-right">
+              <div class="terraform-image">
+                <img src="robert.png" alt="Placeholder image" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="project-item">
+          <div class="project-header" onclick="toggleProject(this)">
+            <div class="project-header-content">
+              <span>Moisture Sensor Deployment System for Agricultural Robots</span>
+              <span class="project-tag mechanical">Mechanical</span>
+            </div>
+            <span class="project-toggle">+</span>
+          </div>
+          <div class="project-content">
+            <div class="project-content-left">
+              <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse 
+                aliquet, mauris vel convallis placerat, dolor sem consequat nisl, non 
+                efficitur urna sapien sit amet lorem. Fusce posuere, arcu id lobortis 
+                suscipit, nisi erat sodales lorem, et bibendum libero sapien sed neque.
+              </p>
+              <p>
+                Donec feugiat, odio nec interdum sagittis, lorem urna ultrices magna, 
+                eget vulputate ex ipsum a libero. Nam eget libero eget ipsum porttitor 
+                tempus. Integer nec elit ac augue tincidunt volutpat quis in leo.
+              </p>
+            </div>
+
+            <div class="project-content-right">
+              <div class="terraform-image">
+                <img src="seniordesign.png" alt="Placeholder image" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="project-item">
+          <div class="project-header" onclick="toggleProject(this)">
+            <div class="project-header-content">
+              <span>Search and Follow Robot using NI myRIO Controller</span>
+              <span class="project-tag controls">Controls</span>
+            </div>
+            <span class="project-toggle">+</span>
+          </div>
+          <div class="project-content">
+            <div class="project-content-left">
+              <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse 
+                aliquet, mauris vel convallis placerat, dolor sem consequat nisl, non 
+                efficitur urna sapien sit amet lorem. Fusce posuere, arcu id lobortis 
+                suscipit, nisi erat sodales lorem, et bibendum libero sapien sed neque.
+              </p>
+              <p>
+                Donec feugiat, odio nec interdum sagittis, lorem urna ultrices magna, 
+                eget vulputate ex ipsum a libero. Nam eget libero eget ipsum porttitor 
+                tempus. Integer nec elit ac augue tincidunt volutpat quis in leo.
+              </p>
+            </div>
+
+            <div class="project-content-right">
+              <video controls width="100%" height="auto">
+                <source src="videos/search_follow.mp4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Third box: Personal -->
+    <div class="projects-grid">
+      <div class="project-category">
+        <h3>Personal</h3>
+        <div class="project-item">
+          <div class="project-header" onclick="toggleProject(this)">
+            <div class="project-header-content">
+              <span>Bipedal Robotics</span>
+              <span class="project-tag robotics">Full-Stack Robotics</span>
+            </div>
+            <span class="project-toggle">+</span>
+          </div>
+                    <div class="project-content">
+            <div class="project-content-left">
+              <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse 
+                aliquet, mauris vel convallis placerat, dolor sem consequat nisl, non 
+                efficitur urna sapien sit amet lorem. Fusce posuere, arcu id lobortis 
+                suscipit, nisi erat sodales lorem, et bibendum libero sapien sed neque.
+              </p>
+              <p>
+                Donec feugiat, odio nec interdum sagittis, lorem urna ultrices magna, 
+                eget vulputate ex ipsum a libero. Nam eget libero eget ipsum porttitor 
+                tempus. Integer nec elit ac augue tincidunt volutpat quis in leo.
+              </p>
+            </div>
+
+            <div class="project-content-right">
+              <div class="terraform-image">
+                <img src="bipedal.png" alt="Placeholder image" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="project-item">
+          <div class="project-header" onclick="toggleProject(this)">
+            <div class="project-header-content">
+              <span>2-Stroke Engine Assembly & Installation</span>
+              <span class="project-tag mechanical">Mechanical</span>
+            </div>
+            <span class="project-toggle">+</span>
+          </div>
+                    <div class="project-content">
+            <div class="project-content-left">
+              <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse 
+                aliquet, mauris vel convallis placerat, dolor sem consequat nisl, non 
+                efficitur urna sapien sit amet lorem. Fusce posuere, arcu id lobortis 
+                suscipit, nisi erat sodales lorem, et bibendum libero sapien sed neque.
+              </p>
+              <p>
+                Donec feugiat, odio nec interdum sagittis, lorem urna ultrices magna, 
+                eget vulputate ex ipsum a libero. Nam eget libero eget ipsum porttitor 
+                tempus. Integer nec elit ac augue tincidunt volutpat quis in leo.
+              </p>
+            </div>
+
+            <div class="project-content-right">
+              <div class="terraform-image">
+                <img src="engines.png" alt="Placeholder image" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="project-item">
+          <div class="project-header" onclick="toggleProject(this)">
+            <div class="project-header-content">
+              <span>Miniature Aluminum Forge & Casting</span>
+              <span class="project-tag mechanical">Mechanical</span>
+            </div>
+            <span class="project-toggle">+</span>
+          </div>
+                    <div class="project-content">
+            <div class="project-content-left">
+              <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse 
+                aliquet, mauris vel convallis placerat, dolor sem consequat nisl, non 
+                efficitur urna sapien sit amet lorem. Fusce posuere, arcu id lobortis 
+                suscipit, nisi erat sodales lorem, et bibendum libero sapien sed neque.
+              </p>
+              <p>
+                Donec feugiat, odio nec interdum sagittis, lorem urna ultrices magna, 
+                eget vulputate ex ipsum a libero. Nam eget libero eget ipsum porttitor 
+                tempus. Integer nec elit ac augue tincidunt volutpat quis in leo.
+              </p>
+            </div>
+
+            <div class="project-content-right">
+              <video autoplay muted loop playsinline width="auto" height="600px">
+                <source src="videos/forge.mp4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="doc-section-container">
+        <div class="doc-text-wrapper">
+          <h2>Bipedal Robotics Documentation</h2>
+          <p>
+            Detailed research, design notes, and project updates for the bipedal robotics initiative.
+          </p>
+        </div>
+
+        <div class="doc-embed-wrapper">
+          <div class="google-doc-embed">
+            <iframe src="https://docs.google.com/document/d/1jvJuuIdz2OAMU5UyzrEPwPinDv-ZcELachdMPa-r2BI/preview" width="100%" height="600"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <!-- SECTION 5 (FOOTER) -->
+  <section class="footer-section">
+    <div class="footer-content">
+
+      <div class="footer-social">
+        <a href="https://www.linkedin.com/in/rithvikpillai/" target="_blank"><i class="fab fa-linkedin"></i></a>
+        <a href="https://www.youtube.com/@rithvikpillai" target="_blank"><i class="fab fa-youtube"></i></a>
+        <a href="https://github.com/rithvikpillai" target="_blank"><i class="fab fa-github"></i></a>
+        <a href="mailto:rithvik_pillai@outlook.com"><i class="fa fa-envelope"></i></a>
+      </div>
+
+      <div class="footer-sitemap">
+        <a href="home.html">Home</a>
+        <a href="engineering.html">Engineering</a>
+        <a href="construction.html">Construction</a>
+        <a href="blog.html">Blog</a>
+        <a href="about.html">About</a>
+      </div>
+
+      <div class="footer-credit">
+        Designed & built by Rithvik Pillai
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECURITY MODAL -->
+  <div id="securityModalOverlay" class="security-modal-overlay" onclick="closeSecurityModal(event)"></div>
+  <div id="securityModal" class="security-modal">
+    <div class="security-modal-content">
+      <div class="security-modal-header">
+        <h2>Security Question</h2>
+        <button class="security-modal-close" onclick="closeSecurityModal()">×</button>
+      </div>
+      <div class="security-modal-body">
+        <p>What is the name of the discounted lunch plan in the cafeteria?</p>
+        <input 
+          type="text" 
+          id="securityAnswer" 
+          placeholder="Enter your answer" 
+          onkeypress="handleSecurityKeyPress(event)"
+        />
+        <p class="security-hint">Hint: Related to Detroit Diesel</p>
+        <div id="securityError" class="security-error"></div>
+      </div>
+      <div class="security-modal-footer">
+        <button onclick="submitSecurityAnswer()" class="security-submit-btn">Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const burgerMenuBtn = document.getElementById('burgerMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const closeMenuBtn = document.getElementById('closeMenuBtn');
+    const mobileMenuLinks = document.querySelectorAll('.mobile-menu-links a');
+    const body = document.body;
+
+    // Open menu
+    burgerMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.add('active');
+      burgerMenuBtn.classList.add('active');
+      body.classList.add('menu-open');
+    });
+
+    // Close menu
+    closeMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.remove('active');
+      burgerMenuBtn.classList.remove('active');
+      body.classList.remove('menu-open');
+    });
+
+    // Close menu when a link is clicked
+    mobileMenuLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('active');
+        burgerMenuBtn.classList.remove('active');
+        body.classList.remove('menu-open');
+      });
+    });
+
+    // Close menu when clicking outside
+    mobileMenu.addEventListener('click', (e) => {
+      if (e.target === mobileMenu) {
+        mobileMenu.classList.remove('active');
+        burgerMenuBtn.classList.remove('active');
+        body.classList.remove('menu-open');
+      }
+    });
+  </script>
+
+</body>
+</html>

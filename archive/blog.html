@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog – Your Name</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+<header class="top-banner">
+
+  <!-- Left: Site Title -->
+  <div class="banner-left">
+    <h1 class="major-mono-display-regular site-title">RITHVIK</h1>
+  </div>
+
+  <!-- Right: Navigation -->
+  <nav class="banner-right">
+    <a href="about.html">ABOUT</a>
+    <a href="projects.html">PROJECTS</a>
+    <a href="blog.html">BLOG</a>
+    <a href="contact.html">CONTACT</a>
+  </nav>
+
+  <!-- Mobile Menu Icon (hidden on large screens) -->
+  <div class="menu-icon" onclick="toggleMenu()">
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+
+</header>
+
+<!-- Mobile dropdown menu -->
+<nav id="mobile-menu" class="mobile-menu">
+  <a href="about.html">ABOUT</a>
+  <a href="projects.html">PROJECTS</a>
+  <a href="blog.html">BLOG</a>
+  <a href="contact.html">CONTACT</a>
+</nav>
+
+  <main class="content">
+    <section class="blog-entry">
+      <div class="blog-content-wrapper">
+        <div class="blog-text">
+          <h2>Blog Post Title</h2>
+          <p>
+            This is the beginning of an interesting blog post. Write about your latest project, thoughts, or experiences here. You can add multiple paragraphs, links, and formatted text to make it engaging and informative.
+          </p>
+          <p>
+            Continue your story here with more details, insights, or reflections. Make it personal and authentic so readers can connect with your ideas.
+          </p>
+        </div>
+        <div class="blog-image">
+          <img src="assets/blog-image1.jpg" alt="Blog post image" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+<section class="full-width-section">
+  <div class="content-wrapper">
+
+    <h2>Why a Website?</h2>
+    <p>
+      Well, why not? I get bored sometimes and like to build random things! The core idea behind it is to find a place to put all my ideas and show off my brain.
+      For me, a digital place to put everything that runs around in my brain and bring some order to the chaos.
+      For you, a collection of engineering, design, art, and ideas to peruse. You might be a prospective employer, founder, or friend. I welcome you.
+      Enjoy!
+    </p>
+
+    <!-- SOCIAL LINKS -->
+    <div class="social-links">
+      <a href="https://www.linkedin.com/in/rithvikpillai/" target="_blank" aria-label="LinkedIn">
+        <i class="fab fa-linkedin"></i>
+      </a>
+      <a href="https://github.com/rithvikpillai" target="_blank" aria-label="GitHub">
+        <i class="fab fa-github"></i>
+      </a>
+      <a href="https://www.youtube.com/@rithvikpillai" target="_blank" aria-label="YouTube">
+        <i class="fab fa-youtube"></i>
+      </a>
+    </div>
+
+    <!-- FOOTER LOWER -->
+    <div class="footer-lower">
+      <div class="footer-sitemap">
+        <p><a href="#about">About</a></p>
+        <p><a href="#projects">Projects</a></p>
+        <p><a href="#blog">Blog</a></p>
+        <p><a href="#contact">Contact</a></p>
+      </div>
+
+      <div class="footer-right-text">
+        <p>Designed and built by Rithvik Pillai</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+function toggleMenu() {
+  const menu = document.getElementById("mobile-menu");
+  menu.classList.toggle("open");
+}
+</script>
+
+</body>
+</html>

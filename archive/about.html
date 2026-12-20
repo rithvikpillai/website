@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About – Rithvik</title>
+  <link rel="stylesheet" href="assets/style.css" />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+
+<header class="top-banner">
+
+  <!-- Left: Site Title -->
+  <div class="banner-left">
+    <h1 class="major-mono-display-regular site-title">RITHVIK</h1>
+  </div>
+
+  <!-- Right: Navigation -->
+  <nav class="banner-right">
+    <a href="about.html">ABOUT</a>
+    <a href="projects.html">PORTFOLIO</a>
+    <a href="blog.html">BLOG</a>
+    <a href="contact.html">CONTACT</a>
+  </nav>
+
+  <!-- Mobile Menu Icon (hidden on large screens) -->
+  <div class="menu-icon" onclick="toggleMenu()">
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+
+</header>
+
+<!-- Mobile dropdown menu -->
+<nav id="mobile-menu" class="mobile-menu">
+  <a href="about.html">ABOUT</a>
+  <a href="projects.html">PROJECTS</a>
+  <a href="blog.html">BLOG</a>
+  <a href="contact.html">CONTACT</a>
+</nav><main class="content">
+  <section class="hero-video-section">
+
+  <!-- Background video or GIF -->
+  <video class="hero-bg-video" autoplay muted loop playsinline>
+    <source src="assets/your_background.mp4" type="video/mp4" />
+    <!-- If you're using a GIF instead of a video, replace the <video> tag:
+         <img src="assets/your_background.gif" class="hero-bg-video" /> -->
+  </video>
+
+  <!-- Overlay text -->
+  <div class="hero-overlay-text">
+    <h1>Hello! My name is Rithvik.</h1>
+    <p>I like working on cool projects!</p>
+  </div>
+
+</section>
+
+
+    <section class="video-section">
+  <div class="video-content">
+    <div class="video-text">
+      <h2>Theoretical Engineer + Practical Building!</h2>
+    </div>
+    <div class="video-wrapper">
+      <iframe width="560" height="315" 
+        src="https://www.youtube.com/embed/YOUR_VIDEO_ID" 
+        title="YouTube video" 
+        frameborder="0" 
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+
+  <!-- New image/text part -->
+  <div class="image-text-section">
+    <div class="image-wrapper">
+      <img src="assets/hadron.jpeg" alt="Rithvik and HADRON" />
+    </div>
+    <div class="image-text">
+      <h2>Meet Rithvik</h2>
+      <p>Hello there! My name is Rithvik Vasant Pillai. I’m a controls engineer based in Detroit, Michigan. 
+        I have a bachelor’s and master’s degree in mechanical engineering with a focus on modern & classical controls and electro-mechanical design.
+        </p>
+        <p>
+        I currently work full-time as a powertrain controls engineer at Daimler Truck AG in Detroit, Michigan. 
+        I previously interned at Terraform (now Monumental), a construction robotics start-up, in the Netherlands.
+        </p>
+         <p>
+        I design and work on a variety of projects ranging across engineering, computer science, automotive and construction. 
+        All of these projects involve working with physical prototypes either at work or in the garage. 
+        I love rock-climbing, renovating houses, fixing old cars, journaling, cooking food, and sharing with people!
+        </p>
+        <p>
+        Feel free to reach out if you have any questions about my work! Always happy to work on exciting technology. 🙂
+        </p>
+    </div>
+  </div>
+
+</section>
+
+<section class="full-width-section">
+  <div class="content-wrapper">
+
+    <h2>Why a Website?</h2>
+    <p>
+      Well, why not? I get bored sometimes and like to build random things! The core idea behind it is to find a place to put all my ideas and show off my brain.
+      For me, a digital place to put everything that runs around in my brain and bring some order to the chaos.
+      For you, a collection of engineering, design, art, and ideas to peruse. You might be a prospective employer, founder, or friend. I welcome you.
+      Enjoy!
+    </p>
+
+    <!-- SOCIAL LINKS (closed properly now) -->
+    <div class="social-links">
+      <a href="https://www.linkedin.com/in/rithvikpillai/" target="_blank" aria-label="LinkedIn">
+        <i class="fab fa-linkedin"></i>
+      </a>
+      <a href="https://github.com/rithvikpillai" target="_blank" aria-label="GitHub">
+        <i class="fab fa-github"></i>
+      </a>
+      <a href="https://www.youtube.com/@rithvikpillai" target="_blank" aria-label="YouTube">
+        <i class="fab fa-youtube"></i>
+      </a>
+    </div> <!-- ← THIS CLOSING TAG WAS MISSING -->
+
+    <!-- FOOTER LOWER (now separate and aligned) -->
+    <div class="footer-lower">
+      <div class="footer-sitemap">
+        <p><a href="#about">About</a></p>
+        <p><a href="#projects">Projects</a></p>
+        <p><a href="#blog">Blog</a></p>
+        <p><a href="#contact">Contact</a></p>
+      </div>
+
+      <div class="footer-right-text">
+        <p>Designed and built by Rithvik Pillai</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+</main>
+
+<script>
+function toggleMenu() {
+  const menu = document.getElementById("mobile-menu");
+  menu.classList.toggle("open");
+}
+
+// Banner visibility on scroll
+(function() {
+  const banner = document.querySelector('.top-banner');
+  const SCROLL_THRESHOLD = 50;
+  
+  const updateBannerVisibility = () => {
+    const isScrolled = window.scrollY > SCROLL_THRESHOLD;
+    banner.classList.toggle('hidden', !isScrolled);
+  };
+  
+  updateBannerVisibility();
+  window.addEventListener('scroll', updateBannerVisibility, { passive: true });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<script>
+function toggleProject(header) {
+  const projectItem = header.parentElement;          // ← the clickable item
+  const content = header.nextElementSibling;
+  const toggleIcon = header.querySelector(".project-toggle");
+
+  // toggle open class on BOTH the content and the project item
+  projectItem.classList.toggle("open");
+  content.classList.toggle("open");
+
+  // Always show "+"
+  toggleIcon.textContent = "+";
+}
+
+function openBlogModal(cardElement) {
+  const title = cardElement.querySelector('h3').textContent;
+  const date = cardElement.querySelector('.blog-date').textContent;
+  const content = cardElement.querySelector('.blog-card-content').innerHTML;
+
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalDate').textContent = date;
+  document.getElementById('modalBody').innerHTML = content;
+
+  document.getElementById('blogModalOverlay').classList.add('active');
+  document.getElementById('blogModal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeBlogModal(event) {
+  // Close if clicking on overlay background itself, not child elements
+  if (event && event.target.id !== 'blogModalOverlay') {
+    return;
+  }
+
+  document.getElementById('blogModalOverlay').classList.remove('active');
+  document.getElementById('blogModal').classList.remove('active');
+  document.body.style.overflow = 'auto';
+}
+
+document.addEventListener('keydown', function(event) {
+  if (event.key === 'Escape') {
+    const modal = document.getElementById('blogModal');
+    if (modal && modal.classList.contains('active')) {
+      closeBlogModal();
+    }
+  }
+});
+
+let currentSlide = 1;
+const totalSlides = 3;
+
+function carouselNext() {
+  const track = document.querySelector('.carousel-track');
+  
+  if (currentSlide === totalSlides - 1) {
+    // At last slide, animate to a virtual slide, then wrap around
+    track.style.transition = 'transform 0.6s ease-in-out';
+    track.style.transform = `translateX(-${totalSlides * 100}%)`;
+    
+    setTimeout(() => {
+      track.style.transition = 'none';
+      currentSlide = 0;
+      track.style.transform = `translateX(0%)`;
+    }, 600);
+  } else {
+    currentSlide = (currentSlide + 1) % totalSlides;
+    updateCarousel();
+  }
+}
+
+function carouselPrev() {
+  const track = document.querySelector('.carousel-track');
+  
+  if (currentSlide === 0) {
+    // At first slide, animate backwards wrapping to last slide
+    track.style.transition = 'transform 0.6s ease-in-out';
+    track.style.transform = `translateX(${totalSlides * 100}%)`;
+    
+    setTimeout(() => {
+      track.style.transition = 'none';
+      currentSlide = totalSlides - 1;
+      track.style.transform = `translateX(-${(totalSlides - 1) * 100}%)`;
+    }, 600);
+  } else {
+    currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+    updateCarousel();
+  }
+}
+
+function updateCarousel() {
+  const track = document.querySelector('.carousel-track');
+  track.style.transition = 'transform 0.6s ease-in-out';
+  const offset = -currentSlide * 100;
+  track.style.transform = `translateX(${offset}%)`;
+}
+
+// Initialize carousel to show Finance slide on page load
+document.addEventListener('DOMContentLoaded', function() {
+  const track = document.querySelector('.carousel-track');
+  track.style.transition = 'none';
+  track.style.transform = `translateX(-100%)`;
+});
+</script>
+
+
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <a href="engineering.html">Engineering</a>
+      <a href="construction.html">Construction</a>
+    </div>
+
+    <div class="nav-center">
+      <a href="home.html">Rithvik Pillai</a>
+    </div>
+
+    <div class="nav-right">
+      <a href="blog.html">Blog</a>
+      <a href="about.html">About</a>
+    </div>
+
+    <!-- Burger Menu Button -->
+    <button class="burger-menu-btn" id="burgerMenuBtn">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-header">
+      <button class="close-menu-btn" id="closeMenuBtn">×</button>
+    </div>
+
+    <div class="mobile-menu-content">
+      <h1 class="mobile-menu-title">Rithvik Pillai</h1>
+
+      <nav class="mobile-menu-links">
+        <a href="home.html">Home</a>
+        <a href="engineering.html">Engineering</a>
+        <a href="construction.html">Construction</a>
+        <a href="blog.html">Blog</a>
+        <a href="about.html">About</a>
+      </nav>
+
+      <div class="mobile-menu-footer">
+        <div class="mobile-menu-social">
+          <a href="https://www.linkedin.com/in/rithvikpillai/" target="_blank"><i class="fab fa-linkedin"></i></a>
+          <a href="https://www.youtube.com/@rithvikpillai" target="_blank"><i class="fab fa-youtube"></i></a>
+          <a href="https://github.com/rithvikpillai" target="_blank"><i class="fab fa-github"></i></a>
+        </div>
+
+        <div class="mobile-menu-email">
+          <a href="mailto:rithvik_pillai@outlook.com">rithvik_pillai@outlook.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 1 -->
+  <section class="engineering-banner">
+    <video autoplay muted loop playsinline class="bg-video">
+      <source src="videos/blog.mp4" type="video/mp4">
+    </video>
+    <h1>Blog</h1>
+  </section>
+
+<!-- THOUGHTS AND POSTS CONTAINER -->
+<section class="thoughts-posts-container">
+  <!-- THOUGHTS SECTION -->
+  <section class="thoughts-section">
+    <h2>Thoughts</h2>
+    <div class="quotes-grid">
+      <div class="quote-card">
+        <p class="quote-text">"Let go with grace."</p>
+        <p class="quote-author">— Rhea Pillai</p>
+      </div>
+
+      <div class="quote-card">
+        <p class="quote-text">"Innovation distinguishes between a leader and a follower."</p>
+        <p class="quote-author">— Steve Jobs</p>
+      </div>
+
+      <div class="quote-card">
+        <p class="quote-text">"The best time to plant a tree was 20 years ago. The second best time is now."</p>
+        <p class="quote-author">— Chinese Proverb</p>
+      </div>
+
+      <div class="quote-card">
+        <p class="quote-text">"Don't watch the clock; do what it does. Keep going."</p>
+        <p class="quote-author">— Sam Levenson</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG SECTION -->
+  <section class="blog-section">
+    <h2>Posts</h2>
+    <div class="blog-grid">
+    
+    <div class="blog-card" onclick="openBlogModal(this)">
+      <div class="blog-card-header">
+        <div class="blog-date">December 6, 2025</div>
+        <h3>What is Controls Engineering?</h3>
+      </div>
+      <div class="blog-card-description">Controls engineering is a field of engineering that focuses on the modeling and control of dynamic systems.</div>
+      <div class="blog-card-footer">
+        <span class="blog-tag engineering">Engineering</span>
+        <button class="read-more-btn">Read More</button>
+      </div>
+      <div class="blog-card-content" style="display:none;">
+        <p> Controls engineering is a field of engineering that focuses on the modeling and control of dynamic systems. 
+          In simpler words, making machines do what we want them to do, safely and efficiently.
+          <br><br>
+          A good example is speed control of x2 DC motors, pictured here on the right.
+          By using feedback from the motor's speed, we can adjust the voltage applied to the motor to maintain a desired speed
+          and ensure that the robot car moves in a straight line. 
+          This is done using a control algorithm, such as a PID Controller which will be discussed in another blog post.
+          <br><br>
+          This example is from a project I worked on during my first year of graduate school, 
+          where I designed and implemented a control system for a small robotic car.
+        </p>
+      </div>
+    </div>
+
+    <div class="blog-card" onclick="openBlogModal(this)">
+      <div class="blog-card-header">
+        <div class="blog-date">December 6, 2025</div>
+        <h3>Tools & Skills You Must Know To Be a 0 -> 1 Engineer</h3>
+      </div>
+      <div class="blog-card-description">Let's talk tools and skills. The skill to know and use tools well is something that comes with time, patience and a guided hand.</div>
+      <div class="blog-card-footer">
+        <span class="blog-tag engineering">Engineering</span>
+        <button class="read-more-btn">Read More</button>
+      </div>
+      <div class="blog-card-content" style="display:none;">
+        <p>Let's talk tools and skills. I'm going to break it down by category. 
+          The skill to know and use tools well is something that comes with time, patience and a guided hand.
+          For me, the skills were built and tools were found by building and completing real projects whether personal, academic or professional.
+          <br><br>
+          I will add however that the supervision of an experienced mentor or enthusiastic colleague is the fastest way to learn. Doing things alone is hard.
+          Sometimes my mentors were harsh and impatient, sometimes slow and guiding, other times aloof and distant only offering help when I was really stuck.
+          Each style has its merits and drawbacks, but all contributed to my learning in different ways. 
+          <br><br>
+          Technical:
+          <ul>
+              <li>First Principles: Physics / Chemistry / Thermodynamics / Fluid Mechanics / Materials / Dynamics</li>
+              <li>Programming: Python / Arduino / C / C++</li>
+              <li>Electronics: SBC / Micro-controllers / Mechatronics / Messaging Protocols</li>
+              <li>CAD: Solidworks / Fusion 360</li>
+              <li>Simulation: ANSYS / Simulink / Gazebo</li>
+              <li>Data Analysis: Excel / MATLAB / Python</li>
+          </ul>
+          <br><br>
+          Physical:
+          <ul>
+              <li>Hand Tools: Screwdriver, Hammer, Plier</li>
+              <li>Power Tools: Drill / Driver / Circular Saw / Angle Grinder / Orbital Sander</li>
+              <li>Fabrication: 3D Printing / Milling / Lathe / CNC / Welding</li>
+              <li>Assembly:  / Fitting / Aligning / Testing</li>
+          </ul>
+        </p>
+      </div>
+    </div>
+
+    <!-- <div class="blog-card" onclick="openBlogModal(this)">
+      <div class="blog-card-header">
+        <div class="blog-date">December 6, 2025</div>
+        <h3>What is PID Control? How and When to Use It.</h3>
+      </div>
+      <div class="blog-card-description">Discover the fundamentals of PID control, how it works, and when to apply it in your projects.</div>
+      <div class="blog-card-footer">
+        <span class="blog-tag engineering">Engineering</span>
+        <button class="read-more-btn">Read More</button>
+      </div>
+      <div class="blog-card-content" style="display:none;">
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer ac orci vel velit volutpat scelerisque vel non risus. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+      </div>
+    </div> -->
+
+    <!-- <div class="blog-card" onclick="openBlogModal(this)">
+      <div class="blog-card-header">
+        <div class="blog-date">December 6, 2025</div>
+        <h3>Working in a Large Corporation</h3>
+      </div>
+      <div class="blog-card-description">Insights and lessons learned from working in large corporate environments and teams.</div>
+      <div class="blog-card-footer">
+        <span class="blog-tag personal">Personal</span>
+        <button class="read-more-btn">Read More</button>
+      </div>
+      <div class="blog-card-content" style="display:none;">
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer ac orci vel velit volutpat scelerisque vel non risus. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+      </div>
+    </div>
+
+    <div class="blog-card" onclick="openBlogModal(this)">
+      <div class="blog-card-header">
+        <div class="blog-date">December 6, 2025</div>
+        <h3>Thoughts on Buying Property</h3>
+      </div>
+      <div class="blog-card-description">A thoughtful exploration of property investment decisions and real estate considerations.</div>
+      <div class="blog-card-footer">
+        <span class="blog-tag finance">Finance</span>
+        <button class="read-more-btn">Read More</button>
+      </div>
+      <div class="blog-card-content" style="display:none;">
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer ac orci vel velit volutpat scelerisque vel non risus. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+      </div>
+    </div>
+
+    <div class="blog-card" onclick="openBlogModal(this)">
+      <div class="blog-card-header">
+        <div class="blog-date">December 6, 2025</div>
+        <h3>A Formula for Personal Wealth Management</h3>
+      </div>
+      <div class="blog-card-description">A systematic approach to managing personal finances and building long-term wealth.</div>
+      <div class="blog-card-footer">
+        <span class="blog-tag finance">Finance</span>
+        <button class="read-more-btn">Read More</button>
+      </div>
+      <div class="blog-card-content" style="display:none;">
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer ac orci vel velit volutpat scelerisque vel non risus. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+      </div>
+    </div> -->
+
+  </div>
+</section>
+</section>
+
+<!-- SYSTEMS SECTION -->
+<section class="systems-section">
+  <div class="systems-header-wrapper">
+    <h2>Systems</h2>
+    <div class="carousel-nav-buttons">
+      <button class="carousel-btn carousel-prev" onclick="carouselPrev()">&lt;</button>
+      <button class="carousel-btn carousel-next" onclick="carouselNext()">&gt;</button>
+    </div>
+  </div>
+  <p class="systems-description">A collection of interesting systems and models.</p>
+  <div class="systems-grid">
+    <!-- Systems items will go here -->
+  </div>
+</section>
+
+<!-- CAROUSEL SECTION -->
+<div class="carousel-container">
+  <div class="carousel-track">
+    <!-- ROUTINE SECTION (Clone at beginning) -->
+    <section class="finance-section carousel-slide">
+      <div class="finance-header-container">
+        <div class="finance-left">
+          <h3>Routine</h3>
+          <p class="finance-description">Daily habits, schedules, and personal routines.</p>
+        </div>
+        <div class="finance-embed-wrapper">
+          <iframe src="https://docs.google.com/document/d/14dizXimcVIRS1keIT1RLJnXKD6MPMkQ_Pl_aewe9KjQ/preview" width="100%" height="400" style="border: none;"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINANCE SECTION -->
+    <section class="finance-section carousel-slide">
+      <div class="finance-header-container">
+        <div class="finance-left">
+          <h3>Finance</h3>
+          <p class="finance-description">Personal finance tracking and portfolio management insights.</p>
+        </div>
+        <div class="finance-embed-wrapper">
+          <iframe src="https://docs.google.com/spreadsheets/d/1m2HzCtC3vKEdP0GtzYNDJZnzuhsDiDjBqeDlewbm_K0/preview" width="100%" height="400" style="border: none;"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOD SECTION -->
+    <section class="finance-section carousel-slide">
+      <div class="finance-header-container">
+        <div class="finance-left">
+          <h3>Food</h3>
+          <p class="finance-description">Recipes, cooking experiments, and culinary notes.</p>
+        </div>
+        <div class="finance-embed-wrapper">
+          <iframe src="https://docs.google.com/document/d/1cge-oPr-Fqlt6D-EigMcAQuM2plGlFdeF5dtu6ZH9NE/preview" width="100%" height="400" style="border: none;"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROUTINE SECTION -->
+    <section class="finance-section carousel-slide">
+      <div class="finance-header-container">
+        <div class="finance-left">
+          <h3>Routine</h3>
+          <p class="finance-description">Daily habits, schedules, and personal routines.</p>
+        </div>
+        <div class="finance-embed-wrapper">
+          <iframe src="https://docs.google.com/document/d/14dizXimcVIRS1keIT1RLJnXKD6MPMkQ_Pl_aewe9KjQ/preview" width="100%" height="400" style="border: none;"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINANCE SECTION (Clone at end) -->
+    <section class="finance-section carousel-slide">
+      <div class="finance-header-container">
+        <div class="finance-left">
+          <h3>Finance</h3>
+          <p class="finance-description">Personal finance tracking and portfolio management insights.</p>
+        </div>
+        <div class="finance-embed-wrapper">
+          <iframe src="https://docs.google.com/spreadsheets/d/1m2HzCtC3vKEdP0GtzYNDJZnzuhsDiDjBqeDlewbm_K0/preview" width="100%" height="400" style="border: none;"></iframe>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- BLOG MODAL OVERLAY -->
+<div class="blog-modal-overlay" id="blogModalOverlay" onclick="closeBlogModal(event)"></div>
+
+<!-- BLOG MODAL -->
+<div class="blog-modal" id="blogModal">
+  <div class="blog-modal-content">
+    <button class="blog-modal-close" onclick="closeBlogModal()">×</button>
+    <div class="blog-modal-header">
+      <div class="blog-modal-date" id="modalDate"></div>
+      <h2 id="modalTitle"></h2>
+    </div>
+    <div class="blog-modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+  <!-- SECTION 3 (FOOTER) -->
+  <section class="footer-section">
+    <div class="footer-content">
+
+      <div class="footer-social">
+        <a href="https://www.linkedin.com/in/rithvikpillai/" target="_blank"><i class="fab fa-linkedin"></i></a>
+        <a href="https://www.youtube.com/@rithvikpillai" target="_blank"><i class="fab fa-youtube"></i></a>
+        <a href="https://github.com/rithvikpillai" target="_blank"><i class="fab fa-github"></i></a>
+        <a href="mailto:rithvik_pillai@outlook.com"><i class="fa fa-envelope"></i></a>
+      </div>
+
+      <div class="footer-sitemap">
+        <a href="home.html">Home</a>
+        <a href="engineering.html">Engineering</a>
+        <a href="construction.html">Construction</a>
+        <a href="blog.html">Blog</a>
+        <a href="about.html">About</a>
+      </div>
+
+      <div class="footer-credit">
+        Designed & built by Rithvik Pillai
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    const burgerMenuBtn = document.getElementById('burgerMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const closeMenuBtn = document.getElementById('closeMenuBtn');
+    const mobileMenuLinks = document.querySelectorAll('.mobile-menu-links a');
+    const body = document.body;
+
+    // Open menu
+    burgerMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.add('active');
+      burgerMenuBtn.classList.add('active');
+      body.classList.add('menu-open');
+    });
+
+    // Close menu
+    closeMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.remove('active');
+      burgerMenuBtn.classList.remove('active');
+      body.classList.remove('menu-open');
+    });
+
+    // Close menu when a link is clicked
+    mobileMenuLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('active');
+        burgerMenuBtn.classList.remove('active');
+        body.classList.remove('menu-open');
+      });
+    });
+
+    // Close menu when clicking outside
+    mobileMenu.addEventListener('click', (e) => {
+      if (e.target === mobileMenu) {
+        mobileMenu.classList.remove('active');
+        burgerMenuBtn.classList.remove('active');
+        body.classList.remove('menu-open');
+      }
+    });
+  </script>
+
+</body>
+</html>
